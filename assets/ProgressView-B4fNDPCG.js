@@ -1,0 +1,1 @@
+import{i as e,n as t,r as n,s as r,t as i}from"./index-CM8jikVS.js";var a={};function o(i,a){return r(),e(t,null,[a[0]||=n(`h1`,null,`Progress`,-1),a[1]||=n(`p`,null,`Workout frequency, consistency, average workout length, etc.`,-1)],64)}var s=i(a,[[`render`,o]]);export{s as default};
