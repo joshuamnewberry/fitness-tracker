@@ -6,6 +6,8 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // relative paths so the build works under /fitness-tracker/ on GitHub Pages
+  base: './',
   plugins: [
     vue(),
     vueDevTools(),
