@@ -1,4 +1,5 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
+import { useUserStore } from '@/stores/userStore'
 
 const router = createRouter({
   history: createWebHashHistory(),
@@ -40,13 +41,23 @@ const router = createRouter({
       meta: { requiresAuth: true },
     },
     { path: '/login', name: 'login', component: () => import('@/views/LoginView.vue') },
-    { path: '/signup', name: 'signup', component: () => import('@/views/SignupView.vue') },
     {
       path: '/:pathMatch(.*)*',
       name: 'not-found',
       component: () => import('@/views/NotFoundView.vue'),
     },
   ],
+})
+
+// send logged out users to the login page, and logged in users away from it
+router.beforeEach((to) => {
+  const userStore = useUserStore()
+  if (to.meta.requiresAuth && !userStore.user) {
+    return { name: 'login', query: { redirect: to.fullPath } }
+  }
+  if (to.name === 'login' && userStore.user) {
+    return { name: 'dashboard' }
+  }
 })
 
 export default router

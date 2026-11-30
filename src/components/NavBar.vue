@@ -1,9 +1,20 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { useRouter } from 'vue-router'
+import { useUserStore } from '@/stores/userStore'
+
+const userStore = useUserStore()
+const router = useRouter()
+
+async function logout() {
+  await userStore.logout()
+  router.push('/login')
+}
+</script>
 
 <template>
   <nav>
     <RouterLink to="/" class="brand">Fitness Tracker</RouterLink>
-    <div class="links">
+    <div v-if="userStore.user" class="links">
       <RouterLink to="/">Dashboard</RouterLink>
       <RouterLink to="/log">Log Workout</RouterLink>
       <RouterLink to="/history">History</RouterLink>
@@ -11,10 +22,12 @@
       <RouterLink to="/exercises">Exercises</RouterLink>
       <RouterLink to="/progress">Progress</RouterLink>
     </div>
-    <!-- swaps to user name + logout once auth is in -->
     <div class="account">
-      <RouterLink to="/login">Login</RouterLink>
-      <RouterLink to="/signup">Sign Up</RouterLink>
+      <template v-if="userStore.user">
+        <span>{{ userStore.user.displayName ?? userStore.user.email }}</span>
+        <button @click="logout">Sign Out</button>
+      </template>
+      <RouterLink v-else to="/login">Login</RouterLink>
     </div>
   </nav>
 </template>
@@ -27,6 +40,7 @@ nav {
   gap: var(--space);
   padding: var(--space);
   background: var(--color-nav);
+  color: var(--color-nav-text);
 }
 
 nav a {
@@ -48,6 +62,7 @@ nav a.router-link-exact-active {
 .account {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space);
 }
 
