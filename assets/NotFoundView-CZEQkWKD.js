@@ -1,1 +1,0 @@
-import{a as e,c as t,i as n,l as r,n as i,o as a,r as o,s,t as c}from"./index-CM8jikVS.js";var l={};function u(c,l){let u=t(`RouterLink`);return s(),n(i,null,[l[1]||=o(`h1`,null,`Page not found`,-1),o(`p`,null,[a(u,{to:`/`},{default:r(()=>[...l[0]||=[e(`Back to the dashboard`,-1)]]),_:1})])],64)}var d=c(l,[[`render`,u]]);export{d as default};

@@ -1,0 +1,1 @@
+import{a as e,c as t,f as n,h as r,l as i,o as a,p as o,t as s,u as c}from"./index-CJRBKVH0.js";var l={};function u(s,l){let u=o(`RouterLink`);return n(),t(e,null,[l[1]||=a(`h1`,null,`Page not found`,-1),a(`p`,null,[c(u,{to:`/`},{default:r(()=>[...l[0]||=[i(`Back to the dashboard`,-1)]]),_:1})])],64)}var d=s(l,[[`render`,u]]);export{d as default};

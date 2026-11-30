@@ -1,0 +1,1 @@
+import{a as e,c as t,f as n,o as r,t as i}from"./index-CJRBKVH0.js";var a={};function o(i,a){return n(),t(e,null,[a[0]||=r(`h1`,null,`Exercises`,-1),a[1]||=r(`p`,null,`All exercises grouped by category, plus your custom ones.`,-1)],64)}var s=i(a,[[`render`,o]]);export{s as default};

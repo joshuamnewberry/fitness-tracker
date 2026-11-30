@@ -1,1 +1,0 @@
-import{i as e,n as t,r as n,s as r,t as i}from"./index-CM8jikVS.js";var a={};function o(i,a){return r(),e(t,null,[a[0]||=n(`h1`,null,`Dashboard`,-1),a[1]||=n(`p`,null,`Quick summary: recent workouts, this week's count, shortcut to log a workout.`,-1)],64)}var s=i(a,[[`render`,o]]);export{s as default};

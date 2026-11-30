@@ -1,1 +1,0 @@
-import{i as e,n as t,r as n,s as r,t as i}from"./index-CM8jikVS.js";var a={};function o(i,a){return r(),e(t,null,[a[0]||=n(`h1`,null,`Sign Up`,-1),a[1]||=n(`p`,null,`Create an account with name, email, and password.`,-1)],64)}var s=i(a,[[`render`,o]]);export{s as default};
