@@ -1,7 +1,18 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import NavBar from '@/components/NavBar.vue'
+</script>
 
 <template>
-  <h1>Fitness Tracker</h1>
+  <NavBar />
+  <main>
+    <RouterView />
+  </main>
 </template>
 
-<style scoped></style>
+<style scoped>
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space);
+}
+</style>
