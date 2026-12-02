@@ -3,11 +3,18 @@ import { GoogleAuthProvider, signInWithPopup, signOut, type User } from 'firebas
 import { doc, setDoc } from 'firebase/firestore'
 import db, { auth } from '@/firebase'
 
+// can load/edit the shared exercise list, keep in sync with firestore.rules
+const ADMIN_UIDS = ['fbRafIfHhnMOY8HkoKEhd62In9q1']
+
 export const useUserStore = defineStore('UserStore', {
   state: () => ({
     user: null as User | null,
     message: '',
   }),
+
+  getters: {
+    isAdmin: (state) => !!state.user && ADMIN_UIDS.includes(state.user.uid),
+  },
 
   actions: {
     // called by onAuthStateChanged in main.ts

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "full-body",
+    "name": "Full Body Beginner",
+    "description": "One workout that hits every major muscle group.",
+    "exercises": [
+      {
+        "exerciseId": "squat",
+        "name": "Squat",
+        "orderIndex": 0
+      },
+      {
+        "exerciseId": "bench-press",
+        "name": "Bench Press",
+        "orderIndex": 1
+      },
+      {
+        "exerciseId": "barbell-row",
+        "name": "Barbell Row",
+        "orderIndex": 2
+      },
+      {
+        "exerciseId": "overhead-press",
+        "name": "Overhead Press",
+        "orderIndex": 3
+      },
+      {
+        "exerciseId": "plank",
+        "name": "Plank",
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "id": "push-day",
+    "name": "Push Day",
+    "description": "Chest, shoulders, and triceps.",
+    "exercises": [
+      {
+        "exerciseId": "bench-press",
+        "name": "Bench Press",
+        "orderIndex": 0
+      },
+      {
+        "exerciseId": "incline-dumbbell-press",
+        "name": "Incline Dumbbell Press",
+        "orderIndex": 1
+      },
+      {
+        "exerciseId": "overhead-press",
+        "name": "Overhead Press",
+        "orderIndex": 2
+      },
+      {
+        "exerciseId": "lateral-raise",
+        "name": "Lateral Raise",
+        "orderIndex": 3
+      },
+      {
+        "exerciseId": "tricep-pushdown",
+        "name": "Tricep Pushdown",
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "id": "pull-day",
+    "name": "Pull Day",
+    "description": "Back and biceps.",
+    "exercises": [
+      {
+        "exerciseId": "deadlift",
+        "name": "Deadlift",
+        "orderIndex": 0
+      },
+      {
+        "exerciseId": "pull-up",
+        "name": "Pull-Up",
+        "orderIndex": 1
+      },
+      {
+        "exerciseId": "barbell-row",
+        "name": "Barbell Row",
+        "orderIndex": 2
+      },
+      {
+        "exerciseId": "face-pull",
+        "name": "Face Pull",
+        "orderIndex": 3
+      },
+      {
+        "exerciseId": "bicep-curl",
+        "name": "Bicep Curl",
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "id": "leg-day",
+    "name": "Leg Day",
+    "description": "Quads, hamstrings, and calves.",
+    "exercises": [
+      {
+        "exerciseId": "squat",
+        "name": "Squat",
+        "orderIndex": 0
+      },
+      {
+        "exerciseId": "romanian-deadlift",
+        "name": "Romanian Deadlift",
+        "orderIndex": 1
+      },
+      {
+        "exerciseId": "leg-press",
+        "name": "Leg Press",
+        "orderIndex": 2
+      },
+      {
+        "exerciseId": "lunge",
+        "name": "Lunge",
+        "orderIndex": 3
+      },
+      {
+        "exerciseId": "calf-raise",
+        "name": "Calf Raise",
+        "orderIndex": 4
+      }
+    ]
+  }
+]
