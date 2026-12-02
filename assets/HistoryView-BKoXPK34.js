@@ -1,1 +1,0 @@
-import{a as e,c as t,f as n,o as r,t as i}from"./index-CJRBKVH0.js";var a={};function o(i,a){return n(),t(e,null,[a[0]||=r(`h1`,null,`Workout History`,-1),a[1]||=r(`p`,null,`List of your past workouts, newest first. Click one to see details.`,-1)],64)}var s=i(a,[[`render`,o]]);export{s as default};

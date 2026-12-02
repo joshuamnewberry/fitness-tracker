@@ -1,0 +1,1 @@
+import{_ as e,i as t,s as n,t as r}from"./runtime-core.esm-bundler-CuWn8UR2.js";import{n as i}from"./index-DhcXVVea.js";var a={};function o(i,a){return e(),n(r,null,[a[0]||=t(`h1`,null,`Routines`,-1),a[1]||=t(`p`,null,`Browse prebuilt routines and create your own.`,-1)],64)}var s=i(a,[[`render`,o]]);export{s as default};
