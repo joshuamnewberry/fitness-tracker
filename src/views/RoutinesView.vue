@@ -12,12 +12,23 @@ const routineDescription = ref('')
 const selectedExercises = ref<string[]>([])
 const editingId = ref<string | null>(null)
 const message = ref('')
+const showForm = ref(false)
 
 onMounted(async () => {
   await personalRoutineStore.load()
 })
 
+function startNewRoutine() {
+  editingId.value = null
+  routineName.value = ''
+  routineDescription.value = ''
+  selectedExercises.value = []
+  showForm.value = true
+  message.value = ''
+}
+
 function editRoutine(routine: RoutineType) {
+  showForm.value = true
   editingId.value = routine.id
   routineName.value = routine.name
   routineDescription.value = routine.description
@@ -33,7 +44,7 @@ function cancelEdit() {
   routineName.value = ''
   routineDescription.value = ''
   selectedExercises.value = []
-  message.value = ''
+  showForm.value = false
 }
 
 async function saveRoutine() {
@@ -138,6 +149,11 @@ async function deleteRoutine(id: string) {
 
   <hr />
 
+  <button v-if="!showForm" @click="startNewRoutine">
+  Create a Routine
+</button>
+
+<div v-if="showForm">
   <h2>{{ editingId ? 'Edit Routine' : 'Create a Routine' }}</h2>
 
   <form @submit.prevent="saveRoutine">
@@ -181,6 +197,9 @@ async function deleteRoutine(id: string) {
       </button>
     </p>
   </form>
-
+  <button type="button" @click="cancelEdit">
+    Cancel
+  </button>
+</div>
   <p v-if="message">{{ message }}</p>
 </template>
