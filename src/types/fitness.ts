@@ -25,6 +25,7 @@ interface WorkoutType {
   duration: number // minutes
   notes: string
   exercises: ExerciseEntryType[]
+  routineId?: string // set if started from a routine
 }
 
 export type { ExerciseType, ExerciseEntryType, RoutineType, WorkoutType }
