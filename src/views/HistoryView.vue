@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { useExerciseStore } from '@/stores/exerciseStore'
 import { useWorkoutStore } from '@/stores/workoutStore'
+import { usePersonalRoutineStore } from '@/stores/personalRoutineStore'
 
 const exerciseStore = useExerciseStore()
 const workoutStore = useWorkoutStore()
+const personalRoutineStore = usePersonalRoutineStore()
 
 // "2026-12-13" -> "Sun, Dec 13, 2026"
 function formatDate(date: string) {
@@ -16,7 +18,8 @@ function formatDate(date: string) {
 }
 
 function routineName(id?: string) {
-  return exerciseStore.routines.find((r) => r.id === id)?.name
+  const routines = [...exerciseStore.routines, ...personalRoutineStore.routines]
+  return routines.find((r) => r.id === id)?.name
 }
 
 async function remove(id: string) {

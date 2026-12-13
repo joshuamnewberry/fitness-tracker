@@ -1,87 +1,59 @@
 import { defineStore } from 'pinia'
+import type { User } from 'firebase/auth'
 import {
   addDoc,
   collection,
   deleteDoc,
   doc,
-  getDocs,
+  onSnapshot,
   updateDoc,
+  type Unsubscribe,
 } from 'firebase/firestore'
 
 import db from '@/firebase'
-import { useUserStore } from './userStore'
 import type { RoutineType } from '@/types/fitness'
+
+let stopListening: Unsubscribe | null = null
 
 export const usePersonalRoutineStore = defineStore('PersonalRoutineStore', {
   state: () => ({
+    uid: null as string | null,
     routines: [] as RoutineType[],
   }),
 
   actions: {
-    // Load this user's personal routines
-    async load() {
-      const userStore = useUserStore()
+    // called by onAuthStateChanged in main.ts, keeps routines in sync with firestore
+    setUser(user: User | null) {
+      if (stopListening) {
+        stopListening()
+        stopListening = null
+      }
+      this.uid = user ? user.uid : null
+      this.routines = []
+      if (!user) return
 
-      if (!userStore.user) return
-
-      const routineDocs = await getDocs(
-        collection(db, 'users', userStore.user.uid, 'routines'),
-      )
-
-      this.routines = routineDocs.docs.map((d) => ({
-        ...d.data(),
-        id: d.id,
-      }) as RoutineType)
+      stopListening = onSnapshot(collection(db, 'users', user.uid, 'routines'), (snapshot) => {
+        this.routines = snapshot.docs.map((d) => ({ ...d.data(), id: d.id }) as RoutineType)
+      })
     },
 
     // Create a new personal routine
     async addRoutine(routine: Omit<RoutineType, 'id'>) {
-      const userStore = useUserStore()
-
-      if (!userStore.user) return
-
-      const newRoutine = await addDoc(
-        collection(db, 'users', userStore.user.uid, 'routines'),
-        routine,
-      )
-
-      this.routines.push({
-        ...routine,
-        id: newRoutine.id,
-      })
+      if (!this.uid) return
+      await addDoc(collection(db, 'users', this.uid, 'routines'), routine)
     },
 
     // Update an existing routine
     async editRoutine(routine: RoutineType) {
-      const userStore = useUserStore()
-
-      if (!userStore.user) return
-
+      if (!this.uid) return
       const { id, ...data } = routine
-
-      await updateDoc(
-        doc(db, 'users', userStore.user.uid, 'routines', id),
-        data,
-      )
-
-      const index = this.routines.findIndex((r) => r.id === id)
-
-      if (index !== -1) {
-        this.routines[index] = routine
-      }
+      await updateDoc(doc(db, 'users', this.uid, 'routines', id), data)
     },
 
     // Delete a personal routine
     async removeRoutine(id: string) {
-      const userStore = useUserStore()
-
-      if (!userStore.user) return
-
-      await deleteDoc(
-        doc(db, 'users', userStore.user.uid, 'routines', id),
-      )
-
-      this.routines = this.routines.filter((r) => r.id !== id)
+      if (!this.uid) return
+      await deleteDoc(doc(db, 'users', this.uid, 'routines', id))
     },
   },
 })

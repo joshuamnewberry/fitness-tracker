@@ -1,11 +1,15 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useExerciseStore } from '@/stores/exerciseStore'
 import { useWorkoutStore } from '@/stores/workoutStore'
+import { usePersonalRoutineStore } from '@/stores/personalRoutineStore'
 import type { ExerciseEntryType, WorkoutType } from '@/types/fitness'
 
 const exerciseStore = useExerciseStore()
 const workoutStore = useWorkoutStore()
+const personalRoutineStore = usePersonalRoutineStore()
+
+const allRoutines = computed(() => [...exerciseStore.routines, ...personalRoutineStore.routines])
 
 // en-CA gives YYYY-MM-DD in local time (toISOString would use UTC)
 const today = () => new Date().toLocaleDateString('en-CA')
@@ -19,7 +23,7 @@ const exerciseToAdd = ref('')
 const message = ref('')
 
 function startFromRoutine() {
-  const routine = exerciseStore.routines.find((r) => r.id === routineId.value)
+  const routine = allRoutines.value.find((r) => r.id === routineId.value)
   exercises.value = routine ? routine.exercises.map((e) => ({ ...e })) : []
 }
 
@@ -78,9 +82,20 @@ async function save() {
       <label for="routine">Start from a routine (optional)</label><br />
       <select id="routine" v-model="routineId" @change="startFromRoutine">
         <option value="">None</option>
-        <option v-for="routine in exerciseStore.routines" :key="routine.id" :value="routine.id">
-          {{ routine.name }}
-        </option>
+        <optgroup label="Prebuilt">
+          <option v-for="routine in exerciseStore.routines" :key="routine.id" :value="routine.id">
+            {{ routine.name }}
+          </option>
+        </optgroup>
+        <optgroup v-if="personalRoutineStore.routines.length > 0" label="My Routines">
+          <option
+            v-for="routine in personalRoutineStore.routines"
+            :key="routine.id"
+            :value="routine.id"
+          >
+            {{ routine.name }}
+          </option>
+        </optgroup>
       </select>
     </p>
 

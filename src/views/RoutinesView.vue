@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref } from 'vue'
 import { useExerciseStore } from '@/stores/exerciseStore'
 import { usePersonalRoutineStore } from '@/stores/personalRoutineStore'
 import type { RoutineType } from '@/types/fitness'
@@ -13,10 +13,6 @@ const selectedExercises = ref<string[]>([])
 const editingId = ref<string | null>(null)
 const message = ref('')
 const showForm = ref(false)
-
-onMounted(async () => {
-  await personalRoutineStore.load()
-})
 
 function startNewRoutine() {
   editingId.value = null
@@ -32,7 +28,7 @@ function editRoutine(routine: RoutineType) {
   editingId.value = routine.id
   routineName.value = routine.name
   routineDescription.value = routine.description
-  selectedExercises.value = routine.exercises
+  selectedExercises.value = [...routine.exercises]
     .sort((a, b) => a.orderIndex - b.orderIndex)
     .map((exercise) => exercise.exerciseId)
 
@@ -126,14 +122,9 @@ async function deleteRoutine(id: string) {
 
   <h2>My Routines</h2>
 
-  <p v-if="personalRoutineStore.routines.length === 0">
-    You haven't created any routines yet.
-  </p>
+  <p v-if="personalRoutineStore.routines.length === 0">You haven't created any routines yet.</p>
 
-  <section
-    v-for="routine in personalRoutineStore.routines"
-    :key="routine.id"
-  >
+  <section v-for="routine in personalRoutineStore.routines" :key="routine.id">
     <h3>{{ routine.name }}</h3>
     <p>{{ routine.description }}</p>
 
@@ -149,57 +140,39 @@ async function deleteRoutine(id: string) {
 
   <hr />
 
-  <button v-if="!showForm" @click="startNewRoutine">
-  Create a Routine
-</button>
+  <button v-if="!showForm" @click="startNewRoutine">Create a Routine</button>
 
-<div v-if="showForm">
-  <h2>{{ editingId ? 'Edit Routine' : 'Create a Routine' }}</h2>
+  <div v-if="showForm">
+    <h2>{{ editingId ? 'Edit Routine' : 'Create a Routine' }}</h2>
 
-  <form @submit.prevent="saveRoutine">
-    <p>
-      <label for="routineName">Routine Name</label><br />
-      <input id="routineName" v-model="routineName" required />
-    </p>
+    <form @submit.prevent="saveRoutine">
+      <p>
+        <label for="routineName">Routine Name</label><br />
+        <input id="routineName" v-model="routineName" required />
+      </p>
 
-    <p>
-      <label for="routineDescription">Description</label><br />
-      <textarea
-        id="routineDescription"
-        v-model="routineDescription"
-      ></textarea>
-    </p>
+      <p>
+        <label for="routineDescription">Description</label><br />
+        <textarea id="routineDescription" v-model="routineDescription"></textarea>
+      </p>
 
-    <h3>Choose Exercises</h3>
+      <h3>Choose Exercises</h3>
 
-    <p v-if="!exerciseStore.loaded">Loading exercises...</p>
+      <p v-if="!exerciseStore.loaded">Loading exercises...</p>
 
-    <label
-      v-for="exercise in exerciseStore.exercises"
-      :key="exercise.id"
-      style="display: block"
-    >
-      <input
-        type="checkbox"
-        :value="exercise.id"
-        v-model="selectedExercises"
-      />
-      {{ exercise.name }} ({{ exercise.category }})
-    </label>
+      <label v-for="exercise in exerciseStore.exercises" :key="exercise.id" style="display: block">
+        <input type="checkbox" :value="exercise.id" v-model="selectedExercises" />
+        {{ exercise.name }} ({{ exercise.category }})
+      </label>
 
-    <p>
-      <button type="submit">
-        {{ editingId ? 'Save Changes' : 'Create Routine' }}
-      </button>
+      <p>
+        <button type="submit">
+          {{ editingId ? 'Save Changes' : 'Create Routine' }}
+        </button>
 
-      <button v-if="editingId" type="button" @click="cancelEdit">
-        Cancel
-      </button>
-    </p>
-  </form>
-  <button type="button" @click="cancelEdit">
-    Cancel
-  </button>
-</div>
+        <button type="button" @click="cancelEdit">Cancel</button>
+      </p>
+    </form>
+  </div>
   <p v-if="message">{{ message }}</p>
 </template>
