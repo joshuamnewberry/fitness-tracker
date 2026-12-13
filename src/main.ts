@@ -6,7 +6,7 @@ import './assets/main.css'
 
 import App from './App.vue'
 import router from './router'
-import { auth } from './firebase'
+import { auth } from './firebase.ts'
 import { useUserStore } from './stores/userStore'
 import { useExerciseStore } from './stores/exerciseStore'
 import { useWorkoutStore } from './stores/workoutStore'
