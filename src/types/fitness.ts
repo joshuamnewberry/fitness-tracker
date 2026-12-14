@@ -40,4 +40,30 @@ interface WorkoutType {
   routineId?: string // set if started from a routine
 }
 
-export type { TrackByType, ExerciseType, ExerciseEntryType, RoutineType, WorkoutType }
+// one week on the progress charts
+interface WeekStatsType {
+  start: string // monday, YYYY-MM-DD
+  count: number
+  averageDuration: number
+}
+
+// how many times an exercise (or category) has been logged
+interface CountType {
+  id: string
+  name: string
+  count: number
+}
+
+// one logged entry of an exercise, with the date of its workout
+type ExerciseSessionType = ExerciseEntryType & { date: string }
+
+export type {
+  TrackByType,
+  ExerciseType,
+  ExerciseEntryType,
+  RoutineType,
+  WorkoutType,
+  WeekStatsType,
+  CountType,
+  ExerciseSessionType,
+}
