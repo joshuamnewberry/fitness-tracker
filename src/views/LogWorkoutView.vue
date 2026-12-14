@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import { useExerciseStore } from '@/stores/exerciseStore'
 import { useWorkoutStore } from '@/stores/workoutStore'
 import { usePersonalRoutineStore } from '@/stores/personalRoutineStore'
@@ -8,6 +9,7 @@ import type { ExerciseEntryType, WorkoutType } from '@/types/fitness'
 const exerciseStore = useExerciseStore()
 const workoutStore = useWorkoutStore()
 const personalRoutineStore = usePersonalRoutineStore()
+const route = useRoute()
 
 const allRoutines = computed(() => [...exerciseStore.routines, ...personalRoutineStore.routines])
 
@@ -25,6 +27,22 @@ const message = ref('')
 function startFromRoutine() {
   const routine = allRoutines.value.find((r) => r.id === routineId.value)
   exercises.value = routine ? routine.exercises.map((e) => ({ ...e })) : []
+}
+
+// dashboard "Start" buttons link here with ?routine=<id>
+function startFromLink() {
+  const id = route.query.routine
+  if (typeof id !== 'string' || !allRoutines.value.some((r) => r.id === id)) return false
+  routineId.value = id
+  startFromRoutine()
+  return true
+}
+
+// routines may still be loading from firestore, so wait for them if needed
+if (route.query.routine && !startFromLink()) {
+  const stop = watch(allRoutines, () => {
+    if (startFromLink()) stop()
+  })
 }
 
 function addExercise() {
