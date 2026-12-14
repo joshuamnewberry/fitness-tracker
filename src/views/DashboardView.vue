@@ -4,14 +4,12 @@ import { useUserStore } from '@/stores/userStore'
 import { useExerciseStore } from '@/stores/exerciseStore'
 import { useWorkoutStore } from '@/stores/workoutStore'
 import { usePersonalRoutineStore } from '@/stores/personalRoutineStore'
-import { useWorkoutStore } from '@/stores/workoutStore'
 import StatTile from '@/components/StatTile.vue'
 
 const userStore = useUserStore()
 const exerciseStore = useExerciseStore()
 const workoutStore = useWorkoutStore()
 const personalRoutineStore = usePersonalRoutineStore()
-const workoutStore = useWorkoutStore()
 
 // The workout store already orders workouts by date, newest first.
 const recentWorkouts = computed(() => workoutStore.workouts.slice(0, 3))
