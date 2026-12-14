@@ -1,20 +1,189 @@
-/* base styles, Jeremiah will build on this */
 :root {
   --color-bg: #f5f5f5;
+  --color-surface: #fff;
   --color-text: #222;
+  --color-muted: #5f6368;
+  --color-border: #c9c9c9;
   --color-nav: #2c3e50;
   --color-nav-text: #fff;
-  --color-accent: #42b883;
+
+  /*
+   * Darkened from #42b883 so green text and controls have
+   * stronger contrast against white backgrounds.
+   */
+  --color-accent: #137a52;
+  --color-focus: #ffbf47;
+
   --space: 1rem;
+  --content-width: 960px;
+  --radius: 8px;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
+html {
+  /*
+   * Allows anchor links and the skip link to scroll smoothly.
+   * This is disabled below for users who prefer reduced motion.
+   */
+  scroll-behavior: smooth;
+}
+
 body {
+  min-width: 320px;
   margin: 0;
-  font-family: system-ui, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  line-height: 1.5;
   background: var(--color-bg);
   color: var(--color-text);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/*
+ * A 16px input font prevents mobile Safari from zooming in
+ * automatically when a form control receives focus.
+ */
+input,
+select,
+textarea {
+  max-width: 100%;
+  min-height: 44px;
+  font-size: 1rem;
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+textarea {
+  width: min(100%, 36rem);
+  min-height: 7rem;
+  resize: vertical;
+}
+
+button {
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+/*
+ * Provide a visible keyboard-focus indicator without displaying
+ * it for ordinary mouse clicks.
+ */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/*
+ * Hidden visually but still announced by screen readers.
+ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+}
+
+/*
+ * The skip link remains offscreen until a keyboard user focuses it.
+ */
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1000;
+  transform: translateY(-150%);
+  padding: 0.65rem 1rem;
+  border-radius: 4px;
+  background: var(--color-focus);
+  color: #111;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  :root {
+    --space: 0.75rem;
+  }
+
+  h1 {
+    font-size: 1.65rem;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+
+  /*
+   * Prevent wide tables from forcing the entire page to overflow.
+   */
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

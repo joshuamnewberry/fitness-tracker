@@ -1,24 +1,45 @@
 <script setup lang="ts">
-import { useUserStore } from '@/stores/userStore'
 import { computed } from 'vue'
+import { useUserStore } from '@/stores/userStore'
 import { useExerciseStore } from '@/stores/exerciseStore'
+import { useWorkoutStore } from '@/stores/workoutStore'
 import { usePersonalRoutineStore } from '@/stores/personalRoutineStore'
 import { useWorkoutStore } from '@/stores/workoutStore'
 import StatTile from '@/components/StatTile.vue'
 
 const userStore = useUserStore()
 const exerciseStore = useExerciseStore()
+const workoutStore = useWorkoutStore()
 const personalRoutineStore = usePersonalRoutineStore()
 const workoutStore = useWorkoutStore()
 
-// the user's own routines first, then the prebuilt ones
-const routines = computed(() => [...personalRoutineStore.routines, ...exerciseStore.routines])
+// The workout store already orders workouts by date, newest first.
+const recentWorkouts = computed(() => workoutStore.workouts.slice(0, 3))
+
+function formatDate(date: string) {
+  return new Date(`${date}T00:00`).toLocaleDateString(undefined, {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  })
+}
+
+function routineName(routineId?: string) {
+  if (!routineId) return null
+
+  const allRoutines = [...exerciseStore.routines, ...personalRoutineStore.routines]
+  return allRoutines.find((routine) => routine.id === routineId)?.name ?? null
+}
 </script>
 
 <template>
   <section class="dashboard">
     <header class="dashboard-header">
-      <h1>Welcome, {{ userStore.user?.displayName?.split(' ')[0] }}!</h1>
+      <div>
+        <h1>Welcome, {{ userStore.user?.displayName?.split(' ')[0] }}!</h1>
+        <p class="muted">Choose a routine or continue tracking your progress.</p>
+      </div>
+
       <RouterLink :to="{ name: 'log' }" class="btn-primary">+ Log workout</RouterLink>
     </header>
 
@@ -35,19 +56,103 @@ const routines = computed(() => [...personalRoutineStore.routines, ...exerciseSt
 
     <div class="card">
       <h2>Start a routine</h2>
-      <p v-if="!routines.length" class="muted">No routines yet.</p>
+
+      <p v-if="!exerciseStore.loaded" class="muted">Loading routines...</p>
+
+      <p v-else-if="!exerciseStore.routines.length" class="muted">
+        No prebuilt routines are available yet.
+      </p>
+
       <ul v-else class="workout-list">
-        <li v-for="r in routines" :key="r.id">
+        <li v-for="routine in exerciseStore.routines" :key="routine.id">
           <div>
-            <strong>{{ r.name }}</strong>
-            <span class="muted"> · {{ r.exercises.length }} exercises</span>
+            <strong>{{ routine.name }}</strong>
+            <span class="muted"> · {{ routine.exercises.length }} exercises</span>
           </div>
-          <RouterLink :to="{ name: 'log', query: { routine: r.id } }">Start</RouterLink>
+
+          <RouterLink
+            :to="{
+              name: 'log',
+              query: { routine: routine.id },
+            }"
+          >
+            Start
+          </RouterLink>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-heading">
+        <h2>Recent workouts</h2>
+
+        <RouterLink
+          v-if="recentWorkouts.length > 0"
+          :to="{ name: 'history' }"
+          class="text-link"
+        >
+          View all
+        </RouterLink>
+      </div>
+
+      <p v-if="!workoutStore.loaded" class="muted">
+        Loading recent workouts...
+      </p>
+
+      <div v-else-if="recentWorkouts.length === 0" class="empty-state">
+        <p>You have not logged a workout yet.</p>
+
+        <RouterLink :to="{ name: 'log' }" class="text-link">
+          Log your first workout
+        </RouterLink>
+      </div>
+
+      <ul v-else class="recent-workout-list">
+        <li v-for="workout in recentWorkouts" :key="workout.id">
+          <div class="workout-details">
+            <strong>{{ formatDate(workout.date) }}</strong>
+
+            <span v-if="routineName(workout.routineId)" class="muted">
+              {{ routineName(workout.routineId) }}
+            </span>
+
+            <span v-else class="muted">Custom workout</span>
+          </div>
+
+          <div class="workout-stats">
+            <span>{{ workout.duration }} min</span>
+
+            <span>
+              {{ workout.exercises.length }}
+              {{ workout.exercises.length === 1 ? 'exercise' : 'exercises' }}
+            </span>
+          </div>
         </li>
       </ul>
     </div>
   </section>
 </template>
+@media (max-width: 600px) {
+  .dashboard-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .btn-primary {
+    width: 100%;
+    text-align: center;
+  }
+
+  .workout-list li,
+  .recent-workout-list li {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .workout-stats {
+    justify-content: flex-start;
+  }
+}
 
 <style scoped lang="scss">
 $radius: 8px;
@@ -72,6 +177,10 @@ $divider-color: #eee;
 
     h1 {
       margin: 0;
+    }
+
+    p {
+      margin: 0.35rem 0 0;
     }
   }
 }
@@ -98,9 +207,16 @@ $divider-color: #eee;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 
   h2 {
-    margin: 0 0 0.5rem;
+    margin: 0;
     font-size: 1.2rem;
   }
+}
+
+.card-heading {
+  @include flex-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
 }
 
 .muted {
@@ -108,16 +224,56 @@ $divider-color: #eee;
   font-size: 0.9rem;
 }
 
-.workout-list {
+.text-link {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.workout-list,
+.recent-workout-list {
   list-style: none;
   margin: 0;
   padding: 0;
 
   li {
     @include flex-between;
-    gap: 0.25rem;
+    align-items: center;
+    gap: 0.75rem;
     padding: 0.75rem 0;
     border-top: 1px solid $divider-color;
+  }
+}
+
+.workout-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.workout-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+
+  span {
+    background: #f4f4f4;
+    border-radius: 999px;
+    padding: 0.25rem 0.65rem;
+  }
+}
+
+.empty-state {
+  padding: 1rem 0 0;
+
+  p {
+    margin: 0 0 0.4rem;
   }
 }
 </style>

@@ -23,5 +23,12 @@ watch(
   <h1>Login</h1>
   <p>Sign in to plan, log, and track your workouts.</p>
   <button @click="userStore.withGoogle()">Sign in with Google</button>
-  <p v-if="userStore.message">{{ userStore.message }}</p>
+  <p
+  v-if="userStore.message"
+  role="alert"
+  aria-live="assertive"
+>
+  {{ userStore.message }}
+</p>
+
 </template>

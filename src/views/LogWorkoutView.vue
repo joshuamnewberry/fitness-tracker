@@ -155,25 +155,48 @@ async function save() {
             Time (min) <input type="number" min="0" step="any" v-model.number="exercise.minutes" />
           </label>
         </span>
-        <button type="button" @click="removeExercise(index)">Remove</button>
+<button
+  type="button"
+  :aria-label="`Remove ${exercise.name}`"
+  @click="removeExercise(index)"
+>
+  Remove
+</button>
       </li>
     </ol>
 
-    <p>
-      <select v-model="exerciseToAdd">
-        <option value="">Pick an exercise...</option>
-        <optgroup
-          v-for="(list, category) in exerciseStore.byCategory"
-          :key="category"
-          :label="String(category)"
+<div class="exercise-picker">
+  <label for="exercise-to-add">Add an exercise</label>
+
+  <div class="exercise-picker-controls">
+    <select id="exercise-to-add" v-model="exerciseToAdd">
+      <option value="">Pick an exercise...</option>
+
+      <optgroup
+        v-for="(list, category) in exerciseStore.byCategory"
+        :key="category"
+        :label="String(category)"
+      >
+        <option
+          v-for="exercise in list"
+          :key="exercise.id"
+          :value="exercise.id"
         >
-          <option v-for="exercise in list" :key="exercise.id" :value="exercise.id">
-            {{ exercise.name }}
-          </option>
-        </optgroup>
-      </select>
-      <button type="button" @click="addExercise" :disabled="!exerciseToAdd">Add</button>
-    </p>
+          {{ exercise.name }}
+        </option>
+      </optgroup>
+    </select>
+
+    <button
+      type="button"
+      :disabled="!exerciseToAdd"
+      @click="addExercise"
+    >
+      Add
+    </button>
+  </div>
+</div>
+
 
     <p>
       <label for="notes">Notes</label><br />
@@ -183,18 +206,76 @@ async function save() {
     <button type="submit">Save Workout</button>
   </form>
 
-  <p v-if="message">
-    {{ message }}
-    <RouterLink v-if="message === 'Workout saved!'" to="/history">View history</RouterLink>
-  </p>
+  <p
+  v-if="message"
+  role="status"
+  aria-live="polite"
+>
+  {{ message }}
+
+  <RouterLink v-if="message === 'Workout saved!'" to="/history">
+    View history
+  </RouterLink>
+</p>
+
 </template>
 
 <style scoped>
-.stats label {
-  margin: 0 0.5rem;
+.exercise-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 1rem 0;
 }
 
-.stats input {
-  width: 4.5rem;
+.exercise-picker-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.exercise-picker-controls select {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  form > p input,
+  form > p select,
+  form > p textarea {
+    width: 100%;
+  }
+
+  ol {
+    padding-left: 1.5rem;
+  }
+
+  ol li {
+    margin-bottom: 1.25rem;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    margin: 0.75rem 0;
+  }
+
+  .stats label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  .stats input {
+    width: 6rem;
+  }
+
+  .exercise-picker-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
 }
 </style>
