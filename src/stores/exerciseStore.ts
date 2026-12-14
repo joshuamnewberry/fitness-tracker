@@ -1,22 +1,41 @@
 import { defineStore } from 'pinia'
-import { collection, doc, getDocs, setDoc } from 'firebase/firestore'
+import type { User } from 'firebase/auth'
+import {
+  addDoc,
+  collection,
+  deleteDoc,
+  doc,
+  getDocs,
+  onSnapshot,
+  setDoc,
+  type Unsubscribe,
+} from 'firebase/firestore'
 import db from '@/firebase'
 import type { ExerciseType, RoutineType } from '@/types/fitness'
 import exerciseData from '@/data/exercises.json'
 import routineData from '@/data/routines.json'
 
+let stopListening: Unsubscribe | null = null
+
 export const useExerciseStore = defineStore('ExerciseStore', {
   state: () => ({
-    exercises: [] as ExerciseType[],
+    uid: null as string | null,
+    exercises: [] as ExerciseType[], // shared list
+    customExercises: [] as ExerciseType[], // this user's own
     routines: [] as RoutineType[],
     loaded: false,
   }),
 
   getters: {
+    allExercises: (state) => [...state.exercises, ...state.customExercises],
+
+    // categories from the shared list, used for the custom exercise form
+    categories: (state) => [...new Set(state.exercises.map((e) => e.category)), 'Other'],
+
     // { Chest: [...], Back: [...], ... }
-    byCategory(state) {
+    byCategory(): Record<string, ExerciseType[]> {
       const groups: Record<string, ExerciseType[]> = {}
-      for (const e of state.exercises) {
+      for (const e of this.allExercises) {
         const list = groups[e.category] ?? []
         list.push(e)
         groups[e.category] = list
@@ -26,7 +45,25 @@ export const useExerciseStore = defineStore('ExerciseStore', {
   },
 
   actions: {
-    // loads the shared exercises and prebuilt routines (called once logged in)
+    // called by onAuthStateChanged in main.ts
+    setUser(user: User | null) {
+      if (stopListening) {
+        stopListening()
+        stopListening = null
+      }
+      this.uid = user ? user.uid : null
+      this.customExercises = []
+      if (!user) return
+
+      this.init()
+      stopListening = onSnapshot(collection(db, 'users', user.uid, 'exercises'), (snapshot) => {
+        this.customExercises = snapshot.docs.map(
+          (d) => ({ ...d.data(), id: d.id, custom: true }) as ExerciseType,
+        )
+      })
+    },
+
+    // loads the shared exercises and prebuilt routines
     async init() {
       const exerciseDocs = await getDocs(collection(db, 'exercises'))
       this.exercises = exerciseDocs.docs.map((d) => ({ ...d.data(), id: d.id }) as ExerciseType)
@@ -35,6 +72,30 @@ export const useExerciseStore = defineStore('ExerciseStore', {
       this.routines = routineDocs.docs.map((d) => ({ ...d.data(), id: d.id }) as RoutineType)
 
       this.loaded = true
+    },
+
+    async addCustomExercise(name: string, category: string, description: string) {
+      if (!this.uid) return 'No user logged in, please sign in first.'
+      name = name.trim()
+      if (!name || !category) return 'Please enter a name and pick a category.'
+      if (this.allExercises.some((e) => e.name.toLowerCase() === name.toLowerCase())) {
+        return 'There is already an exercise called ' + name + '.'
+      }
+      try {
+        await addDoc(collection(db, 'users', this.uid, 'exercises'), {
+          name,
+          category,
+          description: description.trim(),
+        })
+        return 'Added ' + name + '!'
+      } catch {
+        return 'Could not add exercise.'
+      }
+    },
+
+    async removeCustomExercise(id: string) {
+      if (!this.uid) return
+      await deleteDoc(doc(db, 'users', this.uid, 'exercises', id))
     },
 
     // writes the starter json into firestore, admin only (see firestore.rules)

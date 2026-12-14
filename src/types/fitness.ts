@@ -3,6 +3,7 @@ interface ExerciseType {
   name: string
   category: string
   description: string
+  custom?: boolean // true for a user's own exercises, not saved to firestore
 }
 
 // one exercise inside a routine or workout (replaces the junction tables)

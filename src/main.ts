@@ -26,7 +26,7 @@ onAuthStateChanged(auth, (user) => {
   userStore.setUser(user)
   workoutStore.setUser(user)
   personalRoutineStore.setUser(user)
-  if (user) exerciseStore.init()
+  exerciseStore.setUser(user)
   if (!mounted) {
     app.use(router)
     app.mount('#app')

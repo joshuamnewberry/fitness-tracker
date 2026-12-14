@@ -2,14 +2,42 @@
 import { ref } from 'vue'
 import { useExerciseStore } from '@/stores/exerciseStore'
 import { useUserStore } from '@/stores/userStore'
+import type { ExerciseType } from '@/types/fitness'
 
 const exerciseStore = useExerciseStore()
 const userStore = useUserStore()
 const message = ref('')
 
+const showForm = ref(false)
+const name = ref('')
+const category = ref('')
+const description = ref('')
+
 async function seed() {
   message.value = 'Loading...'
   message.value = await exerciseStore.seed()
+}
+
+async function addExercise() {
+  message.value = await exerciseStore.addCustomExercise(
+    name.value,
+    category.value,
+    description.value,
+  )
+  if (message.value.startsWith('Added')) {
+    name.value = ''
+    category.value = ''
+    description.value = ''
+    showForm.value = false
+  }
+}
+
+async function removeExercise(exercise: ExerciseType) {
+  // routines and workouts keep their own copy of the name, so they still show it
+  if (confirm('Delete ' + exercise.name + '?')) {
+    await exerciseStore.removeCustomExercise(exercise.id)
+    message.value = 'Deleted ' + exercise.name + '.'
+  }
 }
 </script>
 
@@ -22,14 +50,42 @@ async function seed() {
     <button v-if="userStore.isAdmin" @click="seed">Load starter data</button>
   </template>
 
-  <section v-for="(exercises, category) in exerciseStore.byCategory" :key="category">
-    <h2>{{ category }}</h2>
+  <button v-if="!showForm" @click="showForm = true">Add your own exercise</button>
+
+  <form v-else @submit.prevent="addExercise">
+    <h2>Add your own exercise</h2>
+    <p>
+      <label for="exerciseName">Name</label><br />
+      <input id="exerciseName" v-model="name" required />
+    </p>
+    <p>
+      <label for="exerciseCategory">Category</label><br />
+      <select id="exerciseCategory" v-model="category" required>
+        <option value="" disabled>Pick a category...</option>
+        <option v-for="c in exerciseStore.categories" :key="c" :value="c">{{ c }}</option>
+      </select>
+    </p>
+    <p>
+      <label for="exerciseDescription">Description (optional)</label><br />
+      <textarea id="exerciseDescription" v-model="description"></textarea>
+    </p>
+    <button type="submit">Add Exercise</button>
+    <button type="button" @click="showForm = false">Cancel</button>
+  </form>
+
+  <p v-if="message">{{ message }}</p>
+
+  <section v-for="(exercises, cat) in exerciseStore.byCategory" :key="cat">
+    <h2>{{ cat }}</h2>
     <ul>
       <li v-for="exercise in exercises" :key="exercise.id">
-        <strong>{{ exercise.name }}</strong> - {{ exercise.description }}
+        <strong>{{ exercise.name }}</strong>
+        <span v-if="exercise.description"> - {{ exercise.description }}</span>
+        <template v-if="exercise.custom">
+          <em> (custom)</em>
+          <button @click="removeExercise(exercise)">Delete</button>
+        </template>
       </li>
     </ul>
   </section>
-
-  <p v-if="message">{{ message }}</p>
 </template>
