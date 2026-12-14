@@ -3,10 +3,13 @@ import { useUserStore } from '@/stores/userStore'
 import { computed } from 'vue'
 import { useExerciseStore } from '@/stores/exerciseStore'
 import { usePersonalRoutineStore } from '@/stores/personalRoutineStore'
+import { useWorkoutStore } from '@/stores/workoutStore'
+import StatTile from '@/components/StatTile.vue'
 
 const userStore = useUserStore()
 const exerciseStore = useExerciseStore()
 const personalRoutineStore = usePersonalRoutineStore()
+const workoutStore = useWorkoutStore()
 
 // the user's own routines first, then the prebuilt ones
 const routines = computed(() => [...personalRoutineStore.routines, ...exerciseStore.routines])
@@ -18,6 +21,17 @@ const routines = computed(() => [...personalRoutineStore.routines, ...exerciseSt
       <h1>Welcome, {{ userStore.user?.displayName?.split(' ')[0] }}!</h1>
       <RouterLink :to="{ name: 'log' }" class="btn-primary">+ Log workout</RouterLink>
     </header>
+
+    <!-- same numbers as the progress page -->
+    <div class="stats">
+      <StatTile label="Workouts this week" :value="workoutStore.workoutsThisWeek" />
+      <StatTile
+        label="Week streak"
+        :value="workoutStore.weekStreak + (workoutStore.weekStreak === 1 ? ' week' : ' weeks')"
+      />
+      <StatTile label="Average workout" :value="workoutStore.averageDuration + ' min'" />
+    </div>
+    <RouterLink :to="{ name: 'progress' }">See all your progress</RouterLink>
 
     <div class="card">
       <h2>Start a routine</h2>
@@ -60,6 +74,12 @@ $divider-color: #eee;
       margin: 0;
     }
   }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space);
 }
 
 .btn-primary {
