@@ -3,169 +3,203 @@
     "id": "bench-press",
     "name": "Bench Press",
     "category": "Chest",
-    "description": "Lie on a flat bench and press a barbell up from your chest."
+    "description": "Lie on a flat bench and press a barbell up from your chest.",
+    "trackBy": "weight"
   },
   {
     "id": "incline-dumbbell-press",
     "name": "Incline Dumbbell Press",
     "category": "Chest",
-    "description": "Press dumbbells up from an incline bench to hit the upper chest."
+    "description": "Press dumbbells up from an incline bench to hit the upper chest.",
+    "trackBy": "weight"
   },
   {
     "id": "push-up",
     "name": "Push-Up",
     "category": "Chest",
-    "description": "Lower your chest to the floor and push back up, keeping your body straight."
+    "description": "Lower your chest to the floor and push back up, keeping your body straight.",
+    "trackBy": "reps"
   },
   {
     "id": "dumbbell-fly",
     "name": "Dumbbell Fly",
     "category": "Chest",
-    "description": "Lying on a bench, open your arms wide with dumbbells and bring them back together."
+    "description": "Lying on a bench, open your arms wide with dumbbells and bring them back together.",
+    "trackBy": "weight"
   },
   {
     "id": "deadlift",
     "name": "Deadlift",
     "category": "Back",
-    "description": "Lift a barbell from the floor to hip height with a flat back."
+    "description": "Lift a barbell from the floor to hip height with a flat back.",
+    "trackBy": "weight"
   },
   {
     "id": "pull-up",
     "name": "Pull-Up",
     "category": "Back",
-    "description": "Hang from a bar and pull your chin over it."
+    "description": "Hang from a bar and pull your chin over it.",
+    "trackBy": "reps"
   },
   {
     "id": "barbell-row",
     "name": "Barbell Row",
     "category": "Back",
-    "description": "Bent over at the hips, row a barbell into your stomach."
+    "description": "Bent over at the hips, row a barbell into your stomach.",
+    "trackBy": "weight"
   },
   {
     "id": "lat-pulldown",
     "name": "Lat Pulldown",
     "category": "Back",
-    "description": "Pull a cable bar down to your upper chest while seated."
+    "description": "Pull a cable bar down to your upper chest while seated.",
+    "trackBy": "weight"
   },
   {
     "id": "seated-cable-row",
     "name": "Seated Cable Row",
     "category": "Back",
-    "description": "Pull a cable handle into your stomach while sitting upright."
+    "description": "Pull a cable handle into your stomach while sitting upright.",
+    "trackBy": "weight"
   },
   {
     "id": "squat",
     "name": "Squat",
     "category": "Legs",
-    "description": "With a barbell on your back, sit down until your thighs are parallel and stand back up."
+    "description": "With a barbell on your back, sit down until your thighs are parallel and stand back up.",
+    "trackBy": "weight"
   },
   {
     "id": "lunge",
     "name": "Lunge",
     "category": "Legs",
-    "description": "Step forward and lower your back knee toward the floor, then push back up."
+    "description": "Step forward and lower your back knee toward the floor, then push back up.",
+    "trackBy": "weight"
   },
   {
     "id": "leg-press",
     "name": "Leg Press",
     "category": "Legs",
-    "description": "Push a weighted sled away from you with your feet on the machine."
+    "description": "Push a weighted sled away from you with your feet on the machine.",
+    "trackBy": "weight"
   },
   {
     "id": "romanian-deadlift",
     "name": "Romanian Deadlift",
     "category": "Legs",
-    "description": "Hinge at the hips with a slight knee bend to work the hamstrings."
+    "description": "Hinge at the hips with a slight knee bend to work the hamstrings.",
+    "trackBy": "weight"
   },
   {
     "id": "calf-raise",
     "name": "Calf Raise",
     "category": "Legs",
-    "description": "Rise up onto your toes and slowly lower back down."
+    "description": "Rise up onto your toes and slowly lower back down.",
+    "trackBy": "weight"
   },
   {
     "id": "overhead-press",
     "name": "Overhead Press",
     "category": "Shoulders",
-    "description": "Press a barbell or dumbbells from your shoulders to overhead."
+    "description": "Press a barbell or dumbbells from your shoulders to overhead.",
+    "trackBy": "weight"
   },
   {
     "id": "lateral-raise",
     "name": "Lateral Raise",
     "category": "Shoulders",
-    "description": "Raise dumbbells out to your sides up to shoulder height."
+    "description": "Raise dumbbells out to your sides up to shoulder height.",
+    "trackBy": "weight"
   },
   {
     "id": "face-pull",
     "name": "Face Pull",
     "category": "Shoulders",
-    "description": "Pull a rope cable toward your face with elbows high."
+    "description": "Pull a rope cable toward your face with elbows high.",
+    "trackBy": "weight"
   },
   {
     "id": "bicep-curl",
     "name": "Bicep Curl",
     "category": "Arms",
-    "description": "Curl dumbbells or a barbell up toward your shoulders."
+    "description": "Curl dumbbells or a barbell up toward your shoulders.",
+    "trackBy": "weight"
   },
   {
     "id": "hammer-curl",
     "name": "Hammer Curl",
     "category": "Arms",
-    "description": "Curl dumbbells with your palms facing each other."
+    "description": "Curl dumbbells with your palms facing each other.",
+    "trackBy": "weight"
   },
   {
     "id": "tricep-pushdown",
     "name": "Tricep Pushdown",
     "category": "Arms",
-    "description": "Push a cable bar or rope down until your arms are straight."
+    "description": "Push a cable bar or rope down until your arms are straight.",
+    "trackBy": "weight"
   },
   {
     "id": "dips",
     "name": "Dips",
     "category": "Arms",
-    "description": "Lower yourself between parallel bars and press back up."
+    "description": "Lower yourself between parallel bars and press back up.",
+    "trackBy": "reps"
   },
   {
     "id": "plank",
     "name": "Plank",
     "category": "Core",
-    "description": "Hold a straight push-up position on your forearms."
+    "description": "Hold a straight push-up position on your forearms.",
+    "trackBy": "hold"
   },
   {
     "id": "crunch",
     "name": "Crunch",
     "category": "Core",
-    "description": "Lying on your back, curl your shoulders up toward your knees."
+    "description": "Lying on your back, curl your shoulders up toward your knees.",
+    "trackBy": "reps"
   },
   {
     "id": "hanging-leg-raise",
     "name": "Hanging Leg Raise",
     "category": "Core",
-    "description": "Hang from a bar and raise your legs up in front of you."
+    "description": "Hang from a bar and raise your legs up in front of you.",
+    "trackBy": "reps"
   },
   {
     "id": "russian-twist",
     "name": "Russian Twist",
     "category": "Core",
-    "description": "Sit leaning back and rotate your torso side to side."
+    "description": "Sit leaning back and rotate your torso side to side.",
+    "trackBy": "reps"
   },
   {
     "id": "running",
     "name": "Running",
     "category": "Cardio",
-    "description": "Outdoor or treadmill run."
+    "description": "Outdoor or treadmill run.",
+    "trackBy": "cardio"
   },
   {
     "id": "cycling",
     "name": "Cycling",
     "category": "Cardio",
-    "description": "Outdoor ride or stationary bike."
+    "description": "Outdoor ride or stationary bike.",
+    "trackBy": "cardio"
   },
-  { "id": "rowing", "name": "Rowing", "category": "Cardio", "description": "Rowing machine." },
+  {
+    "id": "rowing",
+    "name": "Rowing",
+    "category": "Cardio",
+    "description": "Rowing machine.",
+    "trackBy": "cardio"
+  },
   {
     "id": "jump-rope",
     "name": "Jump Rope",
     "category": "Cardio",
-    "description": "Skip rope at a steady pace."
+    "description": "Skip rope at a steady pace.",
+    "trackBy": "cardio"
   }
 ]

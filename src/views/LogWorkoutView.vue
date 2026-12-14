@@ -56,6 +56,24 @@ function addExercise() {
   exerciseToAdd.value = ''
 }
 
+const trackBy = (entry: ExerciseEntryType) => exerciseStore.trackByFor(entry.exerciseId)
+
+// empty inputs come through as '' so only keep real numbers (firestore can't save undefined)
+const statFields = ['sets', 'reps', 'weight', 'seconds', 'minutes'] as const
+
+function cleanEntry(entry: ExerciseEntryType) {
+  const clean: ExerciseEntryType = {
+    exerciseId: entry.exerciseId,
+    name: entry.name,
+    orderIndex: entry.orderIndex,
+  }
+  for (const field of statFields) {
+    const value = entry[field]
+    if (typeof value === 'number' && value > 0) clean[field] = value
+  }
+  return clean
+}
+
 function removeExercise(index: number) {
   exercises.value.splice(index, 1)
   exercises.value.forEach((e, i) => (e.orderIndex = i))
@@ -66,7 +84,7 @@ async function save() {
     date: date.value,
     duration: duration.value,
     notes: notes.value.trim(),
-    exercises: exercises.value,
+    exercises: exercises.value.map(cleanEntry),
   }
   // firestore won't save undefined, so only add it if a routine was picked
   if (routineId.value) workout.routineId = routineId.value
@@ -122,6 +140,21 @@ async function save() {
     <ol>
       <li v-for="(exercise, index) in exercises" :key="index">
         {{ exercise.name }}
+        <span class="stats">
+          <template v-if="trackBy(exercise) === 'weight' || trackBy(exercise) === 'reps'">
+            <label>Sets <input type="number" min="0" v-model.number="exercise.sets" /></label>
+            <label>Reps <input type="number" min="0" v-model.number="exercise.reps" /></label>
+          </template>
+          <label v-if="trackBy(exercise) === 'weight'">
+            Weight (lbs) <input type="number" min="0" step="any" v-model.number="exercise.weight" />
+          </label>
+          <label v-if="trackBy(exercise) === 'hold'">
+            Time (sec) <input type="number" min="0" v-model.number="exercise.seconds" />
+          </label>
+          <label v-if="trackBy(exercise) === 'cardio'">
+            Time (min) <input type="number" min="0" step="any" v-model.number="exercise.minutes" />
+          </label>
+        </span>
         <button type="button" @click="removeExercise(index)">Remove</button>
       </li>
     </ol>
@@ -155,3 +188,13 @@ async function save() {
     <RouterLink v-if="message === 'Workout saved!'" to="/history">View history</RouterLink>
   </p>
 </template>
+
+<style scoped>
+.stats label {
+  margin: 0 0.5rem;
+}
+
+.stats input {
+  width: 4.5rem;
+}
+</style>

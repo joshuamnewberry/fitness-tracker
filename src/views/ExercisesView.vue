@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { useExerciseStore } from '@/stores/exerciseStore'
 import { useUserStore } from '@/stores/userStore'
-import type { ExerciseType } from '@/types/fitness'
+import type { ExerciseType, TrackByType } from '@/types/fitness'
 
 const exerciseStore = useExerciseStore()
 const userStore = useUserStore()
@@ -12,6 +12,7 @@ const showForm = ref(false)
 const name = ref('')
 const category = ref('')
 const description = ref('')
+const trackBy = ref<TrackByType>('weight')
 
 async function seed() {
   message.value = 'Loading...'
@@ -23,11 +24,13 @@ async function addExercise() {
     name.value,
     category.value,
     description.value,
+    trackBy.value,
   )
   if (message.value.startsWith('Added')) {
     name.value = ''
     category.value = ''
     description.value = ''
+    trackBy.value = 'weight'
     showForm.value = false
   }
 }
@@ -45,10 +48,14 @@ async function removeExercise(exercise: ExerciseType) {
   <h1>Exercises</h1>
 
   <p v-if="!exerciseStore.loaded">Loading exercises...</p>
-  <template v-else-if="exerciseStore.exercises.length === 0">
-    <p>No exercises yet.</p>
-    <button v-if="userStore.isAdmin" @click="seed">Load starter data</button>
-  </template>
+  <p v-else-if="exerciseStore.exercises.length === 0">No exercises yet.</p>
+
+  <!-- admin only: writes src/data/*.json to firestore, safe to run again -->
+  <p v-if="userStore.isAdmin">
+    <button @click="seed">
+      {{ exerciseStore.exercises.length ? 'Reload starter data' : 'Load starter data' }}
+    </button>
+  </p>
 
   <button v-if="!showForm" @click="showForm = true">Add your own exercise</button>
 
@@ -70,6 +77,15 @@ async function removeExercise(exercise: ExerciseType) {
       <datalist id="categoryOptions">
         <option v-for="c in exerciseStore.categories" :key="c" :value="c"></option>
       </datalist>
+    </p>
+    <p>
+      <label for="exerciseTrackBy">What do you record for it?</label><br />
+      <select id="exerciseTrackBy" v-model="trackBy">
+        <option value="weight">Sets, reps, and weight</option>
+        <option value="reps">Sets and reps (bodyweight)</option>
+        <option value="hold">Time in seconds (holds like a plank)</option>
+        <option value="cardio">Time in minutes (cardio)</option>
+      </select>
     </p>
     <p>
       <label for="exerciseDescription">Description (optional)</label><br />
