@@ -1,9 +1,15 @@
 <script setup lang="ts">
 import { useUserStore } from '@/stores/userStore'
+import { computed } from 'vue'
 import { useExerciseStore } from '@/stores/exerciseStore'
+import { usePersonalRoutineStore } from '@/stores/personalRoutineStore'
 
 const userStore = useUserStore()
 const exerciseStore = useExerciseStore()
+const personalRoutineStore = usePersonalRoutineStore()
+
+// the user's own routines first, then the prebuilt ones
+const routines = computed(() => [...personalRoutineStore.routines, ...exerciseStore.routines])
 </script>
 
 <template>
@@ -15,9 +21,9 @@ const exerciseStore = useExerciseStore()
 
     <div class="card">
       <h2>Start a routine</h2>
-      <p v-if="!exerciseStore.routines.length" class="muted">No routines yet.</p>
+      <p v-if="!routines.length" class="muted">No routines yet.</p>
       <ul v-else class="workout-list">
-        <li v-for="r in exerciseStore.routines" :key="r.id">
+        <li v-for="r in routines" :key="r.id">
           <div>
             <strong>{{ r.name }}</strong>
             <span class="muted"> · {{ r.exercises.length }} exercises</span>
