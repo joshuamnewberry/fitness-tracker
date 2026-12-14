@@ -1,0 +1,1 @@
+import{_ as e,d as t,i as n,it as r,s as i}from"./runtime-core.esm-bundler-Dd6VsG0T.js";import{a}from"./index-CeMirYoW.js";var o={class:`tile`},s={class:`value`},c={class:`label`},l=a(t({__name:`StatTile`,props:{label:{},value:{}},setup(t){return(a,l)=>(e(),i(`div`,o,[n(`span`,s,r(t.value),1),n(`span`,c,r(t.label),1)]))}}),[[`__scopeId`,`data-v-4d3bfa62`]]);export{l as t};
