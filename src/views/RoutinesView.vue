@@ -55,7 +55,7 @@ async function saveRoutine() {
   }
 
   const exercises = selectedExercises.value.map((id, index) => {
-    const exercise = exerciseStore.exercises.find((e) => e.id === id)!
+    const exercise = exerciseStore.allExercises.find((e) => e.id === id)!
 
     return {
       exerciseId: id,
@@ -160,7 +160,11 @@ async function deleteRoutine(id: string) {
 
       <p v-if="!exerciseStore.loaded">Loading exercises...</p>
 
-      <label v-for="exercise in exerciseStore.exercises" :key="exercise.id" style="display: block">
+      <label
+        v-for="exercise in exerciseStore.allExercises"
+        :key="exercise.id"
+        style="display: block"
+      >
         <input type="checkbox" :value="exercise.id" v-model="selectedExercises" />
         {{ exercise.name }} ({{ exercise.category }})
       </label>

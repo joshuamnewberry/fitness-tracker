@@ -28,7 +28,7 @@ function startFromRoutine() {
 }
 
 function addExercise() {
-  const exercise = exerciseStore.exercises.find((e) => e.id === exerciseToAdd.value)
+  const exercise = exerciseStore.allExercises.find((e) => e.id === exerciseToAdd.value)
   if (!exercise) return
   exercises.value.push({
     exerciseId: exercise.id,
