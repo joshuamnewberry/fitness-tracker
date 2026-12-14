@@ -60,10 +60,16 @@ async function removeExercise(exercise: ExerciseType) {
     </p>
     <p>
       <label for="exerciseCategory">Category</label><br />
-      <select id="exerciseCategory" v-model="category" required>
-        <option value="" disabled>Pick a category...</option>
-        <option v-for="c in exerciseStore.categories" :key="c" :value="c">{{ c }}</option>
-      </select>
+      <input
+        id="exerciseCategory"
+        v-model="category"
+        list="categoryOptions"
+        placeholder="Pick one or type a new one"
+        required
+      />
+      <datalist id="categoryOptions">
+        <option v-for="c in exerciseStore.categories" :key="c" :value="c"></option>
+      </datalist>
     </p>
     <p>
       <label for="exerciseDescription">Description (optional)</label><br />

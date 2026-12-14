@@ -29,8 +29,10 @@ export const useExerciseStore = defineStore('ExerciseStore', {
   getters: {
     allExercises: (state) => [...state.exercises, ...state.customExercises],
 
-    // categories from the shared list, used for the custom exercise form
-    categories: (state) => [...new Set(state.exercises.map((e) => e.category)), 'Other'],
+    // every category in use, shared and custom (suggestions for the custom exercise form)
+    categories(): string[] {
+      return [...new Set(this.allExercises.map((e) => e.category))]
+    },
 
     // { Chest: [...], Back: [...], ... }
     byCategory(): Record<string, ExerciseType[]> {
@@ -77,7 +79,10 @@ export const useExerciseStore = defineStore('ExerciseStore', {
     async addCustomExercise(name: string, category: string, description: string) {
       if (!this.uid) return 'No user logged in, please sign in first.'
       name = name.trim()
-      if (!name || !category) return 'Please enter a name and pick a category.'
+      category = category.trim()
+      if (!name || !category) return 'Please enter a name and a category.'
+      // reuse an existing category if it only differs by caps, so "legs" goes under Legs
+      category = this.categories.find((c) => c.toLowerCase() === category.toLowerCase()) ?? category
       if (this.allExercises.some((e) => e.name.toLowerCase() === name.toLowerCase())) {
         return 'There is already an exercise called ' + name + '.'
       }
