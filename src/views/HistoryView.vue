@@ -48,6 +48,8 @@ async function remove(id: string) {
       </li>
     </ol>
     <p v-if="workout.notes">Notes: {{ workout.notes }}</p>
-    <button @click="remove(workout.id)">Delete</button>
+<button class="btn-danger" @click="remove(workout.id)">
+  Delete
+</button>
   </section>
 </template>

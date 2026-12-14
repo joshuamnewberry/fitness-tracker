@@ -1,22 +1,54 @@
 :root {
-  --color-bg: #f5f5f5;
-  --color-surface: #fff;
-  --color-text: #222;
-  --color-muted: #5f6368;
-  --color-border: #c9c9c9;
-  --color-nav: #2c3e50;
-  --color-nav-text: #fff;
+  /* Page colors */
+  --color-bg: #f1f5f9;
+  --color-bg-accent: #e7f5ec;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+
+  /* Text */
+  --color-text: #1e293b;
+  --color-heading: #0f172a;
+  --color-muted: #64748b;
+
+  /* Borders */
+  --color-border: #d8e0e8;
+  --color-border-strong: #b8c4d1;
+
+  /* Navigation */
+  --color-nav: #0f172a;
+  --color-nav-end: #163c2a;
+  --color-nav-text: #f8fafc;
+
+  /* Primary athletic green */
+  --color-primary: #166534;
+  --color-primary-hover: #14532d;
+  --color-primary-soft: #dcfce7;
 
   /*
-   * Darkened from #42b883 so green text and controls have
-   * stronger contrast against white backgrounds.
+   * Preserve compatibility with components that already reference
+   * --color-accent.
    */
-  --color-accent: #137a52;
-  --color-focus: #ffbf47;
+  --color-accent: var(--color-primary);
 
+  /* Status colors */
+  --color-danger: #b91c1c;
+  --color-danger-hover: #991b1b;
+  --color-danger-soft: #fee2e2;
+  --color-success: #15803d;
+  --color-success-soft: #dcfce7;
+  --color-focus: #f59e0b;
+
+  /* Layout */
   --space: 1rem;
-  --content-width: 960px;
-  --radius: 8px;
+  --content-width: 1000px;
+
+  /* Shape and depth */
+  --radius-small: 8px;
+  --radius: 14px;
+  --radius-large: 20px;
+  --shadow-small: 0 2px 8px rgba(15, 23, 42, 0.07);
+  --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --shadow-hover: 0 14px 35px rgba(15, 23, 42, 0.13);
 }
 
 *,
@@ -26,25 +58,68 @@
 }
 
 html {
-  /*
-   * Allows anchor links and the skip link to scroll smoothly.
-   * This is disabled below for users who prefer reduced motion.
-   */
   scroll-behavior: smooth;
 }
 
 body {
   min-width: 320px;
+  min-height: 100vh;
   margin: 0;
   font-family:
+    Inter,
+    ui-sans-serif,
     system-ui,
     -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-  line-height: 1.5;
-  background: var(--color-bg);
+  line-height: 1.6;
   color: var(--color-text);
+  background:
+    radial-gradient(
+      circle at top right,
+      var(--color-bg-accent) 0,
+      transparent 28rem
+    ),
+    var(--color-bg);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-heading);
+  line-height: 1.2;
+}
+
+h1 {
+  margin-top: 0.5rem;
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  margin-top: 1.5rem;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: 1.05rem;
+}
+
+p {
+  max-width: 70ch;
+}
+
+a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-underline-offset: 0.2rem;
+}
+
+a:hover {
+  color: var(--color-primary-hover);
 }
 
 button,
@@ -54,21 +129,34 @@ textarea {
   font: inherit;
 }
 
-/*
- * A 16px input font prevents mobile Safari from zooming in
- * automatically when a form control receives focus.
- */
 input,
 select,
 textarea {
   max-width: 100%;
   min-height: 44px;
+  padding: 0.65rem 0.75rem;
   font-size: 1rem;
-  padding: 0.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  background: var(--color-surface);
   color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-small);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: #8d9cac;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.14);
 }
 
 textarea {
@@ -77,27 +165,161 @@ textarea {
   resize: vertical;
 }
 
-button {
+label {
+  color: var(--color-heading);
+  font-weight: 600;
+}
+
+button,
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 44px;
-  padding: 0.5rem 0.8rem;
+  padding: 0.6rem 1rem;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
-  border: 1px solid transparent;
-  border-radius: 4px;
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-small);
+  box-shadow: 0 2px 5px rgba(22, 101, 52, 0.2);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+button:hover,
+.btn-primary:hover {
+  color: #ffffff;
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  box-shadow: 0 5px 12px rgba(22, 101, 52, 0.25);
+  transform: translateY(-1px);
+}
+
+button:active,
+.btn-primary:active {
+  box-shadow: none;
+  transform: translateY(0);
 }
 
 button:disabled {
   cursor: not-allowed;
-  opacity: 0.6;
+  opacity: 0.55;
+  transform: none;
 }
 
-a {
-  color: var(--color-accent);
+.btn-secondary {
+  color: var(--color-heading);
+  background: var(--color-surface);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-small);
+}
+
+.btn-secondary:hover {
+  color: var(--color-heading);
+  background: var(--color-surface-muted);
+  border-color: var(--color-primary);
+}
+
+.btn-danger {
+  color: #ffffff;
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  box-shadow: 0 2px 5px rgba(185, 28, 28, 0.18);
+}
+
+.btn-danger:hover {
+  color: #ffffff;
+  background: var(--color-danger-hover);
+  border-color: var(--color-danger-hover);
+  box-shadow: 0 5px 12px rgba(185, 28, 28, 0.22);
 }
 
 /*
- * Provide a visible keyboard-focus indicator without displaying
- * it for ordinary mouse clicks.
+ * Give forms a consistent elevated appearance.
  */
+form {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  margin-bottom: var(--space);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+/*
+ * History entries, exercise categories, and routine entries are direct
+ * section children of main. This turns them into consistent cards while
+ * excluding the Dashboard's layout wrapper.
+ */
+main > section:not(.dashboard) {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  margin-bottom: var(--space);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-small);
+}
+
+main > section:not(.dashboard) h2,
+main > section:not(.dashboard) h3 {
+  margin-top: 0;
+}
+
+hr {
+  height: 1px;
+  margin: 2rem 0;
+  background: var(--color-border);
+  border: 0;
+}
+
+ul,
+ol {
+  padding-left: 1.4rem;
+}
+
+li {
+  margin: 0.3rem 0;
+}
+
+table {
+  width: 100%;
+  margin-top: var(--space);
+  overflow: hidden;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+}
+
+th,
+td {
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+th {
+  color: var(--color-heading);
+  background: var(--color-surface-muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:hover {
+  background: var(--color-primary-soft);
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -114,9 +336,6 @@ svg {
   height: auto;
 }
 
-/*
- * Hidden visually but still announced by screen readers.
- */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -129,21 +348,18 @@ svg {
   clip: rect(0, 0, 0, 0);
 }
 
-/*
- * The skip link remains offscreen until a keyboard user focuses it.
- */
 .skip-link {
   position: fixed;
   top: 0.5rem;
   left: 0.5rem;
   z-index: 1000;
-  transform: translateY(-150%);
   padding: 0.65rem 1rem;
-  border-radius: 4px;
-  background: var(--color-focus);
   color: #111;
   font-weight: 700;
   text-decoration: none;
+  background: var(--color-focus);
+  border-radius: var(--radius-small);
+  transform: translateY(-150%);
 }
 
 .skip-link:focus {
@@ -155,17 +371,22 @@ svg {
     --space: 0.75rem;
   }
 
+  body {
+    background: var(--color-bg);
+  }
+
   h1 {
-    font-size: 1.65rem;
+    font-size: 1.75rem;
   }
 
   h2 {
     font-size: 1.25rem;
   }
 
-  /*
-   * Prevent wide tables from forcing the entire page to overflow.
-   */
+  form {
+    padding: 1rem;
+  }
+
   table {
     display: block;
     max-width: 100%;

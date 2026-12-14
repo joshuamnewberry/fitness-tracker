@@ -134,8 +134,14 @@ async function deleteRoutine(id: string) {
       </li>
     </ul>
 
-    <button @click="editRoutine(routine)">Edit</button>
-    <button @click="deleteRoutine(routine.id)">Delete</button>
+   <button class="btn-secondary" @click="editRoutine(routine)">
+  Edit
+</button>
+
+<button class="btn-danger" @click="deleteRoutine(routine.id)">
+  Delete
+</button>
+
   </section>
 
   <hr />
@@ -174,7 +180,14 @@ async function deleteRoutine(id: string) {
           {{ editingId ? 'Save Changes' : 'Create Routine' }}
         </button>
 
-        <button type="button" @click="cancelEdit">Cancel</button>
+        <button
+  type="button"
+  class="btn-secondary"
+  @click="cancelEdit"
+>
+  Cancel
+</button>
+
       </p>
     </form>
   </div>

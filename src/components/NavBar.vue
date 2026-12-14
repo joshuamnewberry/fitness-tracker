@@ -83,9 +83,17 @@ watch(
 
 <style scoped>
 nav {
-  padding: var(--space);
-  background: var(--color-nav);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0.75rem var(--space);
   color: var(--color-nav-text);
+  background: linear-gradient(
+    115deg,
+    var(--color-nav) 0%,
+    var(--color-nav-end) 100%
+  );
+  box-shadow: 0 5px 18px rgba(15, 23, 42, 0.18);
 }
 
 .nav-shell {
@@ -102,19 +110,14 @@ nav a {
 }
 
 nav a:hover {
-  text-decoration: underline;
-}
-
-nav a.router-link-exact-active:not(.brand) {
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.3rem;
+  color: #ffffff;
 }
 
 .brand {
   flex-shrink: 0;
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 
 .nav-menu {
@@ -129,7 +132,27 @@ nav a.router-link-exact-active:not(.brand) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space);
+  gap: 0.3rem;
+}
+
+.links a {
+  padding: 0.5rem 0.65rem;
+  border-radius: 7px;
+  font-size: 0.92rem;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.links a:hover {
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.links a.router-link-exact-active {
+  color: #ffffff;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.17);
 }
 
 .account {
@@ -137,22 +160,48 @@ nav a.router-link-exact-active:not(.brand) {
 }
 
 .account-name {
-  max-width: 16rem;
+  max-width: 14rem;
+  margin-right: 0.35rem;
   overflow-wrap: anywhere;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.85rem;
+}
+
+.account button {
+  min-height: 38px;
+  padding: 0.4rem 0.75rem;
+  color: #ffffff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: none;
+}
+
+.account button:hover {
+  color: var(--color-nav);
+  background: #ffffff;
+  border-color: #ffffff;
+  box-shadow: none;
 }
 
 .menu-toggle {
   display: none;
   margin-left: auto;
-  border: 1px solid var(--color-nav-text);
-  background: transparent;
   color: var(--color-nav-text);
-  font-weight: 600;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: none;
+}
+
+.menu-toggle:hover {
+  color: var(--color-nav);
+  background: #ffffff;
+  border-color: #ffffff;
+  box-shadow: none;
 }
 
 .menu-toggle span:first-child {
   font-size: 1.25rem;
-line-height: 1;
+  line-height: 1;
 }
 
 @media (max-width: 720px) {
@@ -172,6 +221,7 @@ line-height: 1;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
+    padding-top: 0.5rem;
   }
 
   .nav-menu.open {
@@ -181,7 +231,7 @@ line-height: 1;
   .links {
     flex-direction: column;
     align-items: stretch;
-    gap: 0;
+    gap: 0.2rem;
   }
 
   .links a,
@@ -189,14 +239,19 @@ line-height: 1;
     display: flex;
     align-items: center;
     min-height: 44px;
-    padding: 0.55rem 0;
+    padding: 0.6rem 0.75rem;
   }
 
   .account {
     align-items: flex-start;
-    margin: 0.5rem 0 0;
+    margin: 0.75rem 0 0;
     padding-top: 0.75rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .account-name {
+    max-width: 100%;
+    padding: 0.35rem 0;
   }
 }
 </style>

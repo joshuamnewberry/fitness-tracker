@@ -31,31 +31,47 @@ const max = computed(() => Math.max(...props.values, 1))
 <style scoped>
 .chart {
   display: flex;
-  gap: 0.25rem;
+  gap: 0.45rem;
+  padding: 1rem 0 0.35rem;
   overflow-x: auto;
-  padding-bottom: 0.25rem;
 }
 
 .column {
-  flex: 1;
-  min-width: 2.75rem;
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
+  min-width: 3rem;
 }
 
 .bar-area {
-  height: 150px;
-  width: 100%;
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  width: 100%;
+  height: 160px;
+  padding: 0 0.2rem;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .bar {
-  width: 70%;
-  background: var(--color-accent);
-  border-radius: 4px 4px 0 0;
+  width: 72%;
+  min-height: 2px;
+  background: linear-gradient(
+    180deg,
+    #22c55e 0%,
+    var(--color-primary) 100%
+  );
+  border-radius: 6px 6px 2px 2px;
+  box-shadow: 0 2px 5px rgba(22, 101, 52, 0.2);
+  transition:
+    filter 150ms ease,
+    transform 150ms ease;
+}
+
+.column:hover .bar {
+  filter: brightness(1.08);
+  transform: scaleX(1.04);
 }
 
 .value,
@@ -65,6 +81,13 @@ const max = computed(() => Math.max(...props.values, 1))
 }
 
 .value {
-  min-height: 1rem;
+  min-height: 1.2rem;
+  color: var(--color-heading);
+  font-weight: 700;
+}
+
+.label {
+  margin-top: 0.4rem;
+  color: var(--color-muted);
 }
 </style>

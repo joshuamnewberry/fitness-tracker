@@ -92,7 +92,14 @@ async function removeExercise(exercise: ExerciseType) {
       <textarea id="exerciseDescription" v-model="description"></textarea>
     </p>
     <button type="submit">Add Exercise</button>
-    <button type="button" @click="showForm = false">Cancel</button>
+    <button
+  type="button"
+  class="btn-secondary"
+  @click="showForm = false"
+>
+  Cancel
+</button>
+
   </form>
 
   <p v-if="message">{{ message }}</p>
@@ -105,7 +112,14 @@ async function removeExercise(exercise: ExerciseType) {
         <span v-if="exercise.description"> - {{ exercise.description }}</span>
         <template v-if="exercise.custom">
           <em> (custom)</em>
-          <button @click="removeExercise(exercise)">Delete</button>
+          <button
+  type="button"
+  class="btn-danger"
+  @click="removeExercise(exercise)"
+>
+  Delete
+</button>
+
         </template>
       </li>
     </ul>

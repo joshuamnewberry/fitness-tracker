@@ -153,9 +153,10 @@ function routineName(routineId?: string) {
 }
 
 <style scoped lang="scss">
-$radius: 8px;
-$muted-color: #666;
-$divider-color: #eee;
+$radius: var(--radius);
+$muted-color: var(--color-muted);
+$divider-color: var(--color-border);
+
 
 @mixin flex-between {
   display: flex;
@@ -199,16 +200,27 @@ $divider-color: #eee;
 }
 
 .card {
-  background: #fff;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: $radius;
-  padding: var(--space);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-card);
+  transition:
+    box-shadow 150ms ease,
+    transform 150ms ease;
+
+  &:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-1px);
+  }
 
   h2 {
     margin: 0;
+    color: var(--color-heading);
     font-size: 1.2rem;
   }
 }
+
 
 .card-heading {
   @include flex-between;
@@ -261,7 +273,10 @@ $divider-color: #eee;
   font-size: 0.9rem;
 
   span {
-    background: #f4f4f4;
+    color: var(--color-primary);
+font-weight: 600;
+background: var(--color-primary-soft);
+
     border-radius: 999px;
     padding: 0.25rem 0.65rem;
   }

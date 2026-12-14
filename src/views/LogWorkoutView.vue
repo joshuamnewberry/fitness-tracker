@@ -157,6 +157,8 @@ async function save() {
         </span>
 <button
   type="button"
+  class="btn-secondary"
+
   :aria-label="`Remove ${exercise.name}`"
   @click="removeExercise(index)"
 >
