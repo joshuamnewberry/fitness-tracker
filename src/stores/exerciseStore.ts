@@ -11,7 +11,7 @@ import {
   type Unsubscribe,
 } from 'firebase/firestore'
 import db from '@/firebase'
-import type { ExerciseType, RoutineType } from '@/types/fitness'
+import type { ExerciseType, RoutineType, TrackByType } from '@/types/fitness'
 import exerciseData from '@/data/exercises.json'
 import routineData from '@/data/routines.json'
 
@@ -32,6 +32,15 @@ export const useExerciseStore = defineStore('ExerciseStore', {
     // every category in use, shared and custom (suggestions for the custom exercise form)
     categories(): string[] {
       return [...new Set(this.allExercises.map((e) => e.category))]
+    },
+
+    // which stats to show for an exercise, falls back for old data without trackBy
+    trackByFor(): (exerciseId: string) => TrackByType {
+      return (exerciseId) => {
+        const exercise = this.allExercises.find((e) => e.id === exerciseId)
+        if (exercise?.trackBy) return exercise.trackBy
+        return exercise?.category === 'Cardio' ? 'cardio' : 'weight'
+      }
     },
 
     // { Chest: [...], Back: [...], ... }
@@ -76,7 +85,12 @@ export const useExerciseStore = defineStore('ExerciseStore', {
       this.loaded = true
     },
 
-    async addCustomExercise(name: string, category: string, description: string) {
+    async addCustomExercise(
+      name: string,
+      category: string,
+      description: string,
+      trackBy: TrackByType,
+    ) {
       if (!this.uid) return 'No user logged in, please sign in first.'
       name = name.trim()
       category = category.trim()
@@ -91,6 +105,7 @@ export const useExerciseStore = defineStore('ExerciseStore', {
           name,
           category,
           description: description.trim(),
+          trackBy,
         })
         return 'Added ' + name + '!'
       } catch {

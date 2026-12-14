@@ -2,6 +2,7 @@
 import { useExerciseStore } from '@/stores/exerciseStore'
 import { useWorkoutStore } from '@/stores/workoutStore'
 import { usePersonalRoutineStore } from '@/stores/personalRoutineStore'
+import { formatStats } from '@/utils/format'
 
 const exerciseStore = useExerciseStore()
 const workoutStore = useWorkoutStore()
@@ -43,6 +44,7 @@ async function remove(id: string) {
     <ol>
       <li v-for="exercise in workout.exercises" :key="exercise.orderIndex">
         {{ exercise.name }}
+        <span v-if="formatStats(exercise)"> - {{ formatStats(exercise) }}</span>
       </li>
     </ol>
     <p v-if="workout.notes">Notes: {{ workout.notes }}</p>
