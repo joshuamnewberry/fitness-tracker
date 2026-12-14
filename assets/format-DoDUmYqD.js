@@ -1,0 +1,1 @@
+function e(e){let t=[];return e.sets&&e.reps?t.push(e.sets+` × `+e.reps):e.sets?t.push(e.sets+` sets`):e.reps&&t.push(e.reps+` reps`),e.weight&&t.push((t.length?`@ `:``)+e.weight+` lbs`),e.seconds&&t.push(e.seconds+` s`),e.minutes&&t.push(e.minutes+` min`),t.join(` `)}export{e as t};
